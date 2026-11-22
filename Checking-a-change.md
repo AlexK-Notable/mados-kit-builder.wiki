@@ -2,7 +2,7 @@
 
 | Check | Command | Takes | Proves |
 |---|---|---|---|
-| The app against the Python reference | `node --test app/test/` | seconds | the page's joint rule, scene, sizes, mesh reader and links give the reference answers |
+| The app against the Python reference | `node --test app/test/*.test.mjs` | seconds | the page's joint rule, scene, sizes, mesh reader and links give the reference answers |
 | The rule against real shapes | `python tools/check_kit.py` | a few minutes | every placement the rule allows seats without the solids overlapping, and wrong placements are refused |
 | Generated parts against the author's | `python tools/check_against_stock.py` | minutes | a generated part matches his part of the same kind and size |
 | The interface | `tools/browser_smoke.js` in a real browser | a minute | dragging, snapping, keys, touch, sizes and the download do what they should |
