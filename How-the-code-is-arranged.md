@@ -1,0 +1,47 @@
+# How the code is arranged
+
+## Two halves
+
+**Python knows geometry.** It reads the author's files, finds every plug and socket on every part by probing the mesh with the author's own joint tools, makes parts at other sizes, and writes everything the browser needs into `app/data/`.
+
+**The browser knows only data.** `app/` is a static page with no build step. It reads `app/data/catalog.json`, which says where each part's joints are and which 5 mm cubes it fills, and decides snapping from that alone.
+
+So the joint rule is written twice: `kitlogic.py` is the reference, checked against real meshes, and `app/kit.js` is what people run. `app/data/vectors.json` holds answers computed by Python, and the JavaScript tests must reproduce them.
+
+## The browser side
+
+| File | What it does |
+|---|---|
+| `app/kit.js` | the joint rule: when two ports mate, and which ways a part can sit on another |
+| `app/scene.js` | the build: placed parts, joints between them, collisions, the places offered to a held part, undo, saving and loading |
+| `app/families.js` | parts at any size, put together from sections the first time they are asked for |
+| `app/app.js` | the interface: the 3D view, the part list, dragging, messages, the print list |
+| `app/mesh.js` | reads the compact mesh files |
+| `app/solid.js` | fuses a part's sections into one solid for printing (Manifold, as WebAssembly) |
+| `app/stl.js`, `app/zip.js` | write the download |
+| `app/share.js` | packs a build into a link |
+
+## The Python side
+
+| File | What it does |
+|---|---|
+| `madoskit.py` | part generators: blocks, twist blocks, covers, wrap covers, hinges |
+| `kitlogic.py` | the joint rule and the detection of plugs, sockets, openings and hollows |
+| `kitparts.py` | parts as bodies, ports and moving joints; the joiner data set by test prints |
+| `appdata.py` | a part's catalogue record, meshes and description |
+| `meshfile.py` | the compact mesh format |
+| `serve.py` | the local launcher, and parts made to order |
+
+## A part's journey
+
+1. `tools/fetch_upstream.py` downloads the author's file.
+2. `tools/build_app_data.py` turns it into a mesh, finds its ports, and writes its record.
+3. `tools/build_tiles.py` cuts blocks, twist blocks and covers into shared 20 mm sections.
+4. The page loads the catalogue; `kit.js` and `scene.js` decide where a held part may go.
+5. On download, the print sections are read, fused and written as STL in a zip.
+
+## The data
+
+`catalog.json` has the parts, the shared sections (`tiles`) and the families (kinds of part that come at any size). A part's body lists its `ports`, its `voxels` (the 5 mm cubes it fills), and either one mesh file or a list of sections with where each goes.
+
+Meshes are kept in a small format of the project's own (`.mkm`): whole-number coordinates stored as differences from the point before, then gzipped. It took the data from 296 MB of STL to under 20 MB.
