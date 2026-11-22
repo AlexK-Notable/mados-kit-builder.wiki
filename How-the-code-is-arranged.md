@@ -50,6 +50,10 @@ Meshes are kept in a small format of the project's own (`.mkm`), described at th
 
 Every mesh and picture has ten digits of its content's SHA-256 in its name (`src/mados_kit/store.py`), so a name never comes to mean something else and a browser can keep the file for good. `catalog.json` is the one data file that keeps its name.
 
+## What the build remembers
+
+`app/scene.js` keeps what it has worked out about a part (where its joints and cubes are in the world) until the part is given another pose or other angles, and keeps each answer about the whole build (which joints are engaged, which parts make one piece) until anything moves. That is what keeps large builds quick. It has one rule for anyone changing the code: a pose or a list of angles is replaced (`item.pose = {...}`), never changed in place, or every answer about that part goes stale. A test compares the scene with one that remembers nothing after every kind of change.
+
 ## Keeping files and working without a connection
 
 `app/sw.js` is a service worker; `app/offline.js` is the page's side of it. Meshes and pictures are kept the first time they are fetched. The page's own files are handled in one of two ways. In a copy made with `tools/publish.py` they are kept as one set, checked against a list of digests written into the worker, and a newer version takes over all at once when the visitor agrees. In `app/` served as it stands there is no list, so the page is asked for afresh every time and the kept copy is used only when there is no answer. See [[Putting it on a web host]].

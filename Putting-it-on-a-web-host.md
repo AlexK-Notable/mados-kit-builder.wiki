@@ -1,5 +1,7 @@
 # Putting it on a web host
 
+The builder is on the web at https://alexk-notable.github.io/mados-kit-builder/. That copy is made the way this page describes, and is published by hand (see GitHub Pages below), so it changes only when someone starts the workflow.
+
 The builder is a static page: no server code, no accounts, nothing to configure. Any host that serves files will do.
 
 ## The quick way
@@ -22,7 +24,7 @@ The copy works from the top of an address or from any folder of one.
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` runs the quick tests, makes the copy and publishes it. It runs only when started by hand (Actions > Publish the site > Run workflow), and only once Pages is switched on with "GitHub Actions" as its source (Settings > Pages).
+`.github/workflows/pages.yml` runs the quick tests, makes the copy and publishes it. It runs only when started by hand (Actions > Publish the site > Run workflow). GitHub gives every file a ten-minute life in its own cache, so a newly published version can take that long to reach a visitor.
 
 ## Other hosts
 

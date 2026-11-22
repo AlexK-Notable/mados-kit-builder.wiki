@@ -2,7 +2,9 @@
 
 ## Starting it
 
-You need Python 3 and a current browser. In the repository's folder:
+The quickest way is the copy on the web: https://alexk-notable.github.io/mados-kit-builder/
+
+To run it on your own computer you need Python 3 and a current browser. In the repository's folder:
 
     python3 serve.py
 
