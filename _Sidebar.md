@@ -11,3 +11,4 @@
 - [[How the code is arranged]]
 - [[Rebuilding the data]]
 - [[Checking a change]]
+- [[Putting it on a web host]]

@@ -6,7 +6,7 @@
 
 **The browser knows only data.** `app/` is a static page with no build step. It reads `app/data/catalog.json`, which says where each part's joints are and which 5 mm cubes it fills, and decides snapping from that alone.
 
-So the joint rule is written twice: `src/mados_kit/joints.py` is the reference, checked against real meshes, and `app/kit.js` is what people run. `app/data/vectors.json` holds answers computed by Python, and the JavaScript tests must reproduce them.
+So the joint rule is written twice: `src/mados_kit/joints.py` is the reference, checked against real meshes, and `app/kit.js` is what people run. `tests/app/vectors.json` holds answers computed by Python, and the JavaScript tests must reproduce them.
 
 ## The browser side
 
@@ -46,4 +46,10 @@ The package is `src/mados_kit/`. `serve.py` at the top of the repository is a th
 
 `catalog.json` has the parts, the shared sections (`tiles`) and the families (kinds of part that come at any size). A part's body lists its `ports`, its `voxels` (the 5 mm cubes it fills), and either one mesh file or a list of sections with where each goes.
 
-Meshes are kept in a small format of the project's own (`.mkm`): whole-number coordinates stored as differences from the point before, then gzipped. It took the data from 296 MB of STL to under 20 MB.
+Meshes are kept in a small format of the project's own (`.mkm`), described at the top of `src/mados_kit/meshfile.py`. Points are whole micrometres. The file walks the surface from triangle to neighbouring triangle, so most triangles cost one small number, and the whole is gzipped. Nothing is lost: what is read back is exactly what was written. The catalogue's 221 meshes are 6.7 MB; as STL they would be 196 MB. `app/mesh.js` is the browser's reader, and the two change together.
+
+Every mesh and picture has ten digits of its content's SHA-256 in its name (`src/mados_kit/store.py`), so a name never comes to mean something else and a browser can keep the file for good. `catalog.json` is the one data file that keeps its name.
+
+## Keeping files and working without a connection
+
+`app/sw.js` is a service worker; `app/offline.js` is the page's side of it. Meshes and pictures are kept the first time they are fetched. The page's own files are handled in one of two ways. In a copy made with `tools/publish.py` they are kept as one set, checked against a list of digests written into the worker, and a newer version takes over all at once when the visitor agrees. In `app/` served as it stands there is no list, so the page is asked for afresh every time and the kept copy is used only when there is no answer. See [[Putting it on a web host]].

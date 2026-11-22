@@ -6,7 +6,7 @@ You need Python 3 and a current browser. In the repository's folder:
 
     python3 serve.py
 
-opens the builder at http://127.0.0.1:8377/. The `app/` folder is a plain static page, so any web host can serve it as it is.
+opens the builder at http://127.0.0.1:8377/. The `app/` folder is a plain static page, so any web host can serve it as it is; [[Putting it on a web host]] says how to make a copy that also works without a connection.
 
 ## Building
 
