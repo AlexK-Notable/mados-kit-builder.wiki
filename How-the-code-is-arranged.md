@@ -6,7 +6,7 @@
 
 **The browser knows only data.** `app/` is a static page with no build step. It reads `app/data/catalog.json`, which says where each part's joints are and which 5 mm cubes it fills, and decides snapping from that alone.
 
-So the joint rule is written twice: `kitlogic.py` is the reference, checked against real meshes, and `app/kit.js` is what people run. `app/data/vectors.json` holds answers computed by Python, and the JavaScript tests must reproduce them.
+So the joint rule is written twice: `src/mados_kit/joints.py` is the reference, checked against real meshes, and `app/kit.js` is what people run. `app/data/vectors.json` holds answers computed by Python, and the JavaScript tests must reproduce them.
 
 ## The browser side
 
@@ -23,14 +23,16 @@ So the joint rule is written twice: `kitlogic.py` is the reference, checked agai
 
 ## The Python side
 
+The package is `src/mados_kit/`. `serve.py` at the top of the repository is a thin launcher for `server.py`, so nothing needs installing to run the builder.
+
 | File | What it does |
 |---|---|
-| `madoskit.py` | part generators: blocks, twist blocks, covers, wrap covers, hinges |
-| `kitlogic.py` | the joint rule and the detection of plugs, sockets, openings and hollows |
-| `kitparts.py` | parts as bodies, ports and moving joints; the joiner data set by test prints |
-| `appdata.py` | a part's catalogue record, meshes and description |
-| `meshfile.py` | the compact mesh format |
-| `serve.py` | the local launcher, and parts made to order |
+| `src/mados_kit/generators.py` | part generators: blocks, twist blocks, covers, wrap covers, hinges |
+| `src/mados_kit/joints.py` | the joint rule and the detection of plugs, sockets, openings and hollows |
+| `src/mados_kit/parts.py` | parts as bodies, ports and moving joints; the joiner data set by test prints |
+| `src/mados_kit/catalogue.py` | a part's catalogue record, meshes and description |
+| `src/mados_kit/meshfile.py` | the compact mesh format |
+| `src/mados_kit/server.py` | the local launcher, and parts made to order |
 
 ## A part's journey
 
